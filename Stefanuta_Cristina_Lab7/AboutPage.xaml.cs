@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Laboratorul7;
+namespace Stefanuta_Cristina_Lab7;
 
 public partial class AboutPage : ContentPage
 {

@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Laboratorul7", "Laboratorul7\Laboratorul7.csproj", "{E025A19F-F883-4A77-B6D6-B9B6D1055985}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Stefanuta_Cristina_Lab7", "Stefanuta_Cristina_Lab7\Stefanuta_Cristina_Lab7.csproj", "{E025A19F-F883-4A77-B6D6-B9B6D1055985}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

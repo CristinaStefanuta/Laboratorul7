@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Shell
-    x:Class="Laboratorul7.AppShell"
+    x:Class="Stefanuta_Cristina_Lab7.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:Laboratorul7"
-    Title="Laboratorul7">
+    xmlns:local="clr-namespace:Stefanuta_Cristina_Lab7"
+    Title="Stefanuta_Cristina_Lab7">
 
     <TabBar>
         <ShellContent
-            Title="Shopping Lists"
+            Title="Welcome"
             ContentTemplate="{DataTemplate local:MainPage}"
         />
         <ShellContent
             Title="About"
             ContentTemplate="{DataTemplate local:AboutPage}"
+        />
+        <ShellContent
+            Title="My Shopping Lists"
+            ContentTemplate="{DataTemplate local:ListEntryPage}"
         />
     </TabBar>
 

@@ -1,4 +1,4 @@
-﻿namespace Laboratorul7;
+﻿namespace Stefanuta_Cristina_Lab7;
 
 public partial class MainPage : ContentPage
 {

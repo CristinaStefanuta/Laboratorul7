@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 
-namespace Laboratorul7;
+namespace Stefanuta_Cristina_Lab7;
 
 public static class MauiProgram
 {

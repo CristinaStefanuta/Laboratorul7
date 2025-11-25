@@ -1,7 +1,7 @@
 ﻿using ObjCRuntime;
 using UIKit;
 
-namespace Laboratorul7;
+namespace Stefanuta_Cristina_Lab7;
 
 public class Program
 {

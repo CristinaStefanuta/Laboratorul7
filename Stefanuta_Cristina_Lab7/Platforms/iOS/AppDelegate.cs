@@ -1,6 +1,6 @@
 ﻿using Foundation;
 
-namespace Laboratorul7;
+namespace Stefanuta_Cristina_Lab7;
 
 [Register("AppDelegate")]
 public class AppDelegate : MauiUIApplicationDelegate
