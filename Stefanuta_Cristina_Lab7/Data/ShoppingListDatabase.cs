@@ -15,10 +15,13 @@ public class ShoppingListDatabase
         _database.CreateTableAsync<Product>().Wait();
         _database.CreateTableAsync<ListProduct>().Wait();
     }
-    
-    public Task<List<ShopList>> GetShopListsAsync()
+
+    public Task<List<Product>> GetProductsAsync(int shopListID)
     {
-        return _database.Table<ShopList>().ToListAsync();
+        return _database.QueryAsync<Product>(
+            "SELECT P.* FROM Product P " +
+            "JOIN ListProduct LP ON P.ID = LP.ProductID " +
+            "WHERE LP.ShopListID = ?", shopListID);
     }
     public Task<ShopList> GetShopListAsync(int id)
     {
@@ -26,6 +29,12 @@ public class ShoppingListDatabase
             .Where(i => i.ID == id)
             .FirstOrDefaultAsync();
     }
+    
+    public Task<List<ShopList>> GetShopListsAsync()
+    {
+        return _database.Table<ShopList>().ToListAsync();
+    }
+    
     public Task<int> SaveShopListAsync(ShopList slist)
     {
         if (slist.ID != 0)

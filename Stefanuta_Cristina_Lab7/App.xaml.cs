@@ -10,6 +10,7 @@ public partial class App : Application
     public static ShoppingListDatabase Database
     {
         get
+            
         {
             if (database == null)
             {

@@ -1,40 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Stefanuta_Cristina_Lab7.ProductPage">
+             x:Class="Stefanuta_Cristina_Lab7.ProductPage"
+             Title="Adaugă/Alege Produs">
     <ContentPage.Content>
-        <StackLayout Margin="20">
-            <Editor Placeholder="Enter product name" Margin="20"
+        <StackLayout Margin="20" Spacing="10">
+            
+            <Editor Placeholder="Enter product name"
                     Text="{Binding Description}"
                     HeightRequest="50" />
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
+            
+            <Grid ColumnSpacing="10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Button Text="Save Product" MaximumWidthRequest="200"
+                
+                <Button Text="Save Product"
+                        Grid.Column="0"
                         Clicked="OnSaveButtonClicked" />
-                <Button Grid.Column="1"
-                        Text="Delete Product" MaximumWidthRequest="200"
+                <Button Text="Delete Product"
+                        Grid.Column="1"
                         Clicked="OnDeleteButtonClicked"/>
-                <ListView Grid.Row="1" Grid.Column="0" x:Name="listView"
-                          Margin="20" IsRefreshing="True" >
-                    <ListView.ItemTemplate>
-                        <DataTemplate>
-                            <TextCell Text="{Binding Description}" />
-                        </DataTemplate>
-                    </ListView.ItemTemplate>
-                </ListView>
-                <Button Grid.Row="2" Grid.Column="0" Text="Add to Shop List"
-                        MaximumWidthRequest="200"
-                        Clicked="OnAddButtonClicked" />
             </Grid>
+
+            <BoxView HeightRequest="1" Color="LightGray" Margin="0,5,0,5" />
+            
+            <Label Text="Alege un produs existent:"
+                   FontSize="Medium"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,0"/>
+            
+            <ListView x:Name="listView"
+                      SelectionMode="Single"
+                      VerticalOptions="FillAndExpand"
+                      ItemSelected="OnListViewItemSelected"> <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <ViewCell.View>
+                                <Grid Padding="15, 10" x:Name="ItemContainer"> 
+                        
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroupList>
+                                            <VisualStateGroup x:Name="CommonStates">
+                                                <VisualState x:Name="Normal">
+                                                    <VisualState.Setters>
+                                                        <Setter Property="BackgroundColor" Value="Transparent" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                                <VisualState x:Name="Selected">
+                                                    <VisualState.Setters>
+                                                        <Setter Property="BackgroundColor" Value="#DEDEDE" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                            </VisualStateGroup>
+                                        </VisualStateGroupList>
+                                    </VisualStateManager.VisualStateGroups>
+                        
+                                    <StackLayout Spacing="2">
+                                        <Label Text="{Binding Name}"
+                                               FontSize="Medium"
+                                               FontAttributes="Bold"/>
+                                        <Label Text="{Binding Description}"
+                                               FontSize="Small"
+                                               TextColor="Gray"/>
+                                    </StackLayout>
+
+                                </Grid>
+                            </ViewCell.View>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            
+            <Button Text="Add to Shop List"
+                    Clicked="OnAddButtonClicked"
+                    VerticalOptions="End"/>
         </StackLayout>
     </ContentPage.Content>
 </ContentPage>

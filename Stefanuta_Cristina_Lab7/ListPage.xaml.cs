@@ -41,4 +41,36 @@ public partial class ListPage : ContentPage
         var shopl = (ShopList)BindingContext;
         listView.ItemsSource = await App.Database.GetListProductsAsync(shopl.ID);
     }
+    
+    async void OnDeleteItemClicked(object sender, EventArgs e)
+    {
+        if (listView.SelectedItem == null)
+        {
+            await DisplayAlert("Eroare", "Vă rugăm selectați un produs din listă pentru ștergere.", "OK");
+            return;
+        }
+
+        var productToDelete = listView.SelectedItem as Product;
+    
+        if (productToDelete != null)
+        {
+            var currentShopList = (ShopList)this.BindingContext;
+
+            bool confirm = await DisplayAlert("Confirmare Ștergere", 
+                $"Sunteți sigur că doriți să ștergeți produsul: {productToDelete.Description}?", 
+                "Da", "Nu");
+
+            if (confirm)
+            {
+                await App.Database.DeleteProductAsync(productToDelete);
+
+                if (currentShopList != null)
+                {
+                    listView.ItemsSource = await App.Database.GetProductsAsync(currentShopList.ID);
+                }
+
+                listView.SelectedItem = null;
+            }
+        }
+    }
 }
