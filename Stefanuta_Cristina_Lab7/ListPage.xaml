@@ -16,6 +16,22 @@
             </Editor.Behaviors>
         </Editor>
         
+        <Picker x:Name="ShopPicker" Title="Enter Shop Name"/>
+        
+        <Label x:Name="SelectedShopLabel"
+               Text="Niciun magazin salvat momentan."
+               TextColor="Blue"
+               FontAttributes="Bold"
+               FontSize="Small"
+               Margin="0, 5, 0, 10" />
+        
+        <Grid ColumnDefinitions="*,*">
+            <Button Grid.Column="1"
+                    Text="Delete Selected Shop"
+                    Clicked="OnDeleteShopButtonClicked"
+                    BackgroundColor="Gray"/>
+        </Grid>
+        
         <Grid ColumnDefinitions="*,*">
             <Button Text="Save List"
                     Clicked="OnSaveButtonClicked" />
